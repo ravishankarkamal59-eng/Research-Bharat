@@ -211,7 +211,7 @@ async function loadArticle(){
             article.title + " - Research Bharat";
 
         const canonicalUrl =
-            window.location.origin + "/article/" + encodeURIComponent(id);
+            window.location.origin + "/article?id=" + encodeURIComponent(id);
 
         const canonicalTag =
             document.getElementById("canonicalTag");
@@ -551,7 +551,7 @@ loadArticle();
                 relatedArticles
                     .map(item => `
                         <a class="rb-related-card"
-                           href="/article/${encodeURIComponent(item.id)}">
+                           href="/article?id=${encodeURIComponent(item.id)}">
                             <strong>
                                 ${escapeHTML(item.title || "")}
                             </strong>
