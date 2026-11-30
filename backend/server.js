@@ -288,6 +288,12 @@ app.get("/api/categories", (req, res) => {
     });
 });
 
+app.get("/privacy-policy", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "../frontend/privacy.html")
+    );
+});
+
 app.get("/admin.html", (req, res) => {
 
     res.sendFile(
