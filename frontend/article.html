@@ -211,7 +211,7 @@ async function loadArticle(){
             article.title + " - Research Bharat";
 
         const canonicalUrl =
-            window.location.origin + window.location.pathname + window.location.search;
+            window.location.origin + "/article/" + encodeURIComponent(id);
 
         const canonicalTag =
             document.getElementById("canonicalTag");
@@ -521,7 +521,7 @@ loadArticle();
         meta.innerHTML = `
             <p style="margin:0 0 8px;">
                 <strong>लेखक:</strong>
-                ${article.author || "Research Bharat Editorial Team"}
+                ${escapeHTML(article.author || "Research Bharat Editorial Team")}
             </p>
 
             <p style="margin:0 0 8px;">
@@ -531,7 +531,7 @@ loadArticle();
 
             <p style="margin:0;">
                 <strong>अंतिम अपडेट:</strong>
-                ${article.lastUpdated || article.date || ""}
+                ${escapeHTML(article.lastUpdated || article.date || "")}
             </p>
         `;
 
@@ -551,13 +551,13 @@ loadArticle();
                 relatedArticles
                     .map(item => `
                         <a class="rb-related-card"
-                           href="/article?id=${encodeURIComponent(item.id)}">
+                           href="/article/${encodeURIComponent(item.id)}">
                             <strong>
-                                ${item.title}
+                                ${escapeHTML(item.title || "")}
                             </strong>
                             <br>
                             <small>
-                                ${item.category || ""}
+                                ${escapeHTML(item.category || "")}
                             </small>
                         </a>
                     `)
