@@ -9,8 +9,8 @@ const PORT = process.env.PORT || 5000;
 
 const articlesFile = path.join(__dirname, "articles.json");
 
-const ADMIN_USERNAME = "admin";
-const ADMIN_PASSWORD = "ResearchBharat@123";
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 const sessions = new Set();
 
@@ -87,6 +87,13 @@ app.use(express.static(path.join(__dirname, "../frontend")));
 app.post("/api/login", (req, res) => {
 
     const { username, password } = req.body;
+
+    if (!ADMIN_USERNAME || !ADMIN_PASSWORD) {
+        return res.status(503).json({
+            success: false,
+            message: "Admin login is temporarily unavailable"
+        });
+    }
 
     if (
         username !== ADMIN_USERNAME ||
